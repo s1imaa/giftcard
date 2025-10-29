@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>🎁 GIFT CARD 🎁</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: radial-gradient(circle, #1a1a1a, #000);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .mesin {
+      width: 400px;
+      height: 400px;
+      margin: 0 auto;
+      background: #ff69b4;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hadiah img {
+      width: 280px;
+      border-radius: 10px;
+      transition: filter 0.5s ease;
+    }
+
+    .blur {
+      filter: blur(15px);
+    }
+
+    .butang {
+      margin-top: 30px;
+      background: #00ffff;
+      color: black;
+      padding: 10px 25px;
+      font-size: 1em;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    .car-name {
+      margin-top: 10px;
+      font-size: 1.2em;
+      color: #ffccff;
+    }
+
+    #ucapan {
+      margin-top: 30px;
+      font-size: 1.4em;
+      color: #ffccff;
+    }
+
+    #tryAgain {
+      display: none;
+      margin-top: 20px;
+      background: #ffccff;
+      color: black;
+      padding: 8px 20px;
+      font-size: 1em;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ffccff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>A little surprise to make your day extra special</h1>
+  <p>MYSTERY MACHINE</p>
+
+  <div class="mesin" id="mesin">
+    <div class="hadiah" id="hadiah">
+      <p>What could it be?</p>
+      <p>Let’s find out!</p>
+    </div>
+  </div>
+
+  <button class="butang" id="startBtn" onclick="mulaPutaran()">START</button>
+  <button id="tryAgain" onclick="mulaPutaran()">Try Again</button>
+
+  <div id="ucapan"></div>
+
+  <!-- Bunyi -->
+  <audio id="clap" src="audio/Tadaa.mp3"></audio>
+
+  <script>
+    const hadiahList = [
+      { nama: "Sport Cars", gambar: "images/cars1.jpg" },
+      { nama: "Luxury Watch", gambar: "images/watch1.jpg" },
+      { nama: "Branded Bag", gambar: "images/bag1.jpg" },
+      { nama: "Stylish Shirt", gambar: "images/shirt1.jpg" },
+      { nama: "Branded Shoes", gambar: "images/shoes1.jpg" },
+      { nama: "Luxury Perfume", gambar: "images/perfume1.jpg" },
+      { nama: "Sunglasses", gambar: "images/sunglasses1.jpg" },
+      { nama: "Smartphone", gambar: "images/phone1.jpg" },
+      { nama: "Airpods", gambar: "images/airpods1.jpg" },
+      { nama: "Bracelet", gambar: "images/bracelet1.jpg" },
+      { nama: "Camera", gambar: "images/camera1.jpg" },
+      { nama: "Laptop", gambar: "images/laptop1.jpg" },
+      { nama: "Branded Wallet", gambar: "images/wallet1.jpg" },
+      { nama: "Free Travel Ticket", gambar: "images/ticket1.jpg" },
+      { nama: "Favorite Desserts", gambar: "images/dessert1.jpg" },
+      { nama: "Dream House", gambar: "images/house1.jpg" },
+      { nama: "Bluetooth Speaker", gambar: "images/speaker1.jpg" }
+    ];
+
+    const clapSound = document.getElementById("clap");
+    const hadiahDiv = document.getElementById("hadiah");
+    const ucapan = document.getElementById("ucapan");
+    const tryAgainBtn = document.getElementById("tryAgain");
+    const startBtn = document.getElementById("startBtn");
+
+    let interval;
+    let currentIndex = 0;
+    let speed = 100;
+    let count = 0;
+
+    function mulaPutaran() {
+      ucapan.textContent = "";
+      hadiahDiv.innerHTML = "🎲";
+      tryAgainBtn.style.display = "none";
+      startBtn.style.display = "none";
+
+      // Mainkan bunyi selepas 4 saat
+      setTimeout(() => {
+        clapSound.currentTime = 0;
+        clapSound.play();
+      }, 4000);
+
+      speed = 100;
+      count = 0;
+      currentIndex = Math.floor(Math.random() * hadiahList.length);
+
+      interval = setInterval(() => {
+        currentIndex = (currentIndex + 1) % hadiahList.length;
+        hadiahDiv.innerHTML = `<img src="${hadiahList[currentIndex].gambar}" alt="${hadiahList[currentIndex].nama}" class="blur">`;
+        count++;
+
+        if (count > 20) {
+          clearInterval(interval);
+          perlahanBerhenti();
+        }
+      }, speed);
+    }
+
+    function perlahanBerhenti() {
+      let steps = 10;
+      function slowSpin() {
+        if (steps === 0) {
+          const hadiah = hadiahList[currentIndex];
+          hadiahDiv.innerHTML = `
+            <img src="${hadiah.gambar}" alt="${hadiah.nama}" id="finalImage" class="blur">
+            <div class="car-name">${hadiah.nama}</div>
+          `;
+          setTimeout(() => {
+            const img = document.getElementById("finalImage");
+            img.classList.remove("blur");
+          }, 100); // buang kabur selepas hadiah dipaparkan
+
+          ucapan.textContent = `🎉🎉 Congratulations!!! Here’s your mystery gift 🎁`;
+          tryAgainBtn.style.display = "inline-block";
+          return;
+        }
+        currentIndex = (currentIndex + 1) % hadiahList.length;
+        hadiahDiv.innerHTML = `<img src="${hadiahList[currentIndex].gambar}" alt="" class="blur">`;
+        steps--;
+        setTimeout(slowSpin, 200 + (10 - steps) * 50);
+      }
+      slowSpin();
+    }
+  </script>
+
+</body>
+</html>
